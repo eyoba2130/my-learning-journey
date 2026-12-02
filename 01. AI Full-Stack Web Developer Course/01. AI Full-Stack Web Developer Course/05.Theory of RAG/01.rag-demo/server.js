@@ -1,9 +1,9 @@
+import 'dotenv/config';
 import cors from 'cors';
-import dotenv from 'dotenv';
 import express from 'express';
 import { db } from './db/db.config.js';
+import {mainRouter} from './src/api/routes/main.routes.js'
 
-dotenv.config();
 
 const app = express();
 const port = process.env.PORT || 3788;
@@ -15,10 +15,16 @@ app.get('/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date() });
 });
 
+//api routes
+app.use('/api', mainRouter);
+
+
 // Verify the DB connection before accepting traffic, then start listening
 const startServer = async () => {
   try {
     const connection = await db.getConnection();
+
+     console.log('MySQL connected successfully!');
     connection.release();
     app.listen(port, () => {
       console.log(`RAG demo server running at http://localhost:${port}`);
