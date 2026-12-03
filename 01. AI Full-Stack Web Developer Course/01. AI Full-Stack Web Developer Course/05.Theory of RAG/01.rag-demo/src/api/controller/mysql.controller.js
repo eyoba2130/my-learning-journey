@@ -1,8 +1,10 @@
 import { StatusCodes } from 'http-status-codes';
+
 import { getUploadedText } from '../../utils/ingest-text.js';
+
 import {
   ingestMysqlService,
-  queryMysqlService,
+  queryMysqlService
 } from '../services/mysql.service.js';
 
 /**
@@ -13,6 +15,7 @@ import {
 export const postMysqlController = async (req, res, next) => {
   try {
     const text = getUploadedText(req);
+    console.log('Uploaded text:', text);
     const result = await ingestMysqlService(text);
 
     res.status(StatusCodes.CREATED).json({
